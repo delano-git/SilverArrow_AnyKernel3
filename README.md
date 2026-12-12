@@ -28,7 +28,8 @@ GKI kernel, and stops otherwise.
 
 Every build is checked against the kernel symbols that stock HyperOS
 OS3.0.304.0.WOZMIXM's 788 modules import (`kmi/`). If a symbol's CRC changes
-or goes missing, `build.sh` stops before packaging.
+or goes missing, or if a stock module's driver is also built into the kernel,
+`build.sh` stops before packaging.
 
 An unlocked bootloader is required. If a KernelSU LKM-patched `init_boot` is
 installed, restore the stock `init_boot` first: KernelSU-Next is already in

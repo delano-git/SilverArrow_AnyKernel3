@@ -68,7 +68,7 @@ done
     -e LTO_CLANG -d LTO_NONE -e LTO_CLANG_THIN -d LTO_CLANG_FULL -e THINLTO
 kmake olddefconfig
 
-kmake Image
+kmake Image modules.builtin
 IMAGE=$OBJ/arch/arm64/boot/Image
 KVER=$(cat "$OBJ/include/config/kernel.release")
 echo "Built $KVER"
