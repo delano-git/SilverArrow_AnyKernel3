@@ -81,12 +81,13 @@ done
 kmake olddefconfig
 
 # Kernel
-kmake Image
+kmake Image modules.builtin
 IMAGE=$OBJ/arch/arm64/boot/Image
 KVER=$(cat "$OBJ/include/config/kernel.release")
 echo "Built $KVER"
 
-# The zip is only safe if every module a ROM ships still matches our CRCs
+# The zip is only safe if every module a ROM ships still matches our CRCs and
+# none of them is also built into the Image
 for ref in "${KMI_REFS[@]}"; do
     python3 -I "$HERE/kmi/kmi_check.py" check "$OBJ/vmlinux.symvers" "$ref" || {
         echo "KMI check failed against $(basename "$ref"): not packaging" >&2
