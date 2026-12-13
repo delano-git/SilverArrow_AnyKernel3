@@ -4,7 +4,8 @@
 
 - Linux 6.1.194 from Android's `android14-6.1-lts` branch (v1 was 6.1.182)
 - KernelSU-Next and SUSFS are unchanged from v1, so the manager is the same
-- RNDIS builds as a module, as it does in stock HyperOS
+- RNDIS is now a module, as in stock HyperOS: RNDIS USB tethering uses the
+  ROM's `usb_f_rndis` module
 - Keeps the android14-6.1 GKI module interface for stock HyperOS
   OS3.0.304.0 and other GKI ROMs
 
