@@ -1,6 +1,6 @@
 # Changelog
 
-## v4 (2026-12-13)
+## v2 (2026-12-13)
 
 - Linux 6.1.194 from Android's `android14-6.1-lts` branch (v1 was 6.1.182)
 - KernelSU-Next and SUSFS are unchanged from v1, so the manager is the same
