@@ -1,5 +1,13 @@
 # Changelog
 
+## v4 (2026-12-13)
+
+- Linux 6.1.194 from Android's `android14-6.1-lts` branch (v1 was 6.1.182)
+- KernelSU-Next and SUSFS are unchanged from v1, so the manager is the same
+- RNDIS builds as a module, as it does in stock HyperOS
+- Keeps the android14-6.1 GKI module interface for stock HyperOS
+  OS3.0.304.0 and other GKI ROMs
+
 ## v1 (2026-11-24)
 
 First standalone release of SilverArrow for the Xiaomi Pad 7 (uke).
