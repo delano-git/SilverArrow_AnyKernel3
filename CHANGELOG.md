@@ -1,5 +1,33 @@
 # Changelog
 
+## v3 (2026-12-22)
+
+- Added support for [Droidspaces](https://github.com/ravindu644/Droidspaces-OSS),
+  which runs full Linux distributions (Debian, Ubuntu and others) in
+  containers: SysV IPC, PID namespaces, devtmpfs, the `addrtype` netfilter
+  match, IPv6 NAT, and tmpfs ACLs and xattrs are now on. The Droidspaces app
+  isn't included
+- Containers are privileged by default: root inside one is root on the
+  tablet. Only run distributions and software you trust
+- Unprivileged containers aren't supported (user namespaces stay off to limit
+  attack surface), and neither are container CPU and process limits (they
+  would break the GKI module interface)
+- Lazy RCU is on by default: cleanup work that isn't urgent is batched, so idle
+  CPUs are woken less often. Battery savings haven't been measured yet. Boot
+  with `rcutree.enable_rcu_lazy=0` to turn it off
+- Fewer repeated wake attempts while leaving suspend (s2idle), from Sultan
+  Alsawaf
+- Faster `memcmp`, from Arm's optimized-routines: 16-23% faster for 64 to 256
+  bytes in a test on the Pad 7, but 10% slower for 4 KB on the prime core. The
+  SIMD part is left out because it isn't safe inside the kernel
+- Fixed a reference leak and a missing unlock in WALT's input boost, from
+  Thomas (GustavoMends' sm8635 tree). WALT is a module that comes with the ROM,
+  so flashing this zip alone doesn't add this fix
+- Linux 6.1.194, KernelSU-Next and SUSFS are unchanged from v2, so the
+  manager is the same
+- Keeps the android14-6.1 GKI module interface for stock HyperOS
+  OS3.0.304.0 and other GKI ROMs
+
 ## v2 (2026-12-13)
 
 - Linux 6.1.194 from Android's `android14-6.1-lts` branch (v1 was 6.1.182)
